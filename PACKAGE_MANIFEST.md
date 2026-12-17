@@ -1,21 +1,22 @@
 # Package Manifest
 
-Package: Complete Internet Anonymity & Privacy Chain v1.0.0 — Public Markdown
+Package: Complete Internet Anonymity & Privacy Chain v1.0.1 — Public Markdown
 
 Contents:
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| README.md | 92395 | 1080d3e38a8a6e3cdf7660704199292eb1999486fd88cf0b12f70738861d6459 |
-| COMPLETE-INTERNET-ANONYMITY-PRIVACY-CHAIN-v1.0.0.md | 92395 | 1080d3e38a8a6e3cdf7660704199292eb1999486fd88cf0b12f70738861d6459 |
+| README.md | 94348 | 4e7effcf2cc4ed146bb0117059b817369e176bc2874bf65ee54e1f0084fa59ba |
+| COMPLETE-INTERNET-ANONYMITY-PRIVACY-CHAIN-v1.0.1.md | 94348 | 4e7effcf2cc4ed146bb0117059b817369e176bc2874bf65ee54e1f0084fa59ba |
+| CHANGELOG.md | 1219 | d09209bfca3c54578ecffcec41316828845840c41e3a937796de373c74ed82d7 |
 | LICENSE | 18657 | 9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411 |
-| SHA256SUMS.txt | 268 | fa2de5e1e58376a28c0c1f4f1f3d27ba1e52bb1109c5609c27d33380a26fec32 |
+| SHA256SUMS.txt | 347 | d718e40e21a246134a01139e1cacac863e3af4d87068a691d17084a3ebd85c0a |
 
 Footnote integrity (guide):
 
 ```text
-footnote_definitions: 71
-inline_body_references: 73
+footnote_definitions: 73
+inline_body_references: 75
 orphaned_definitions: 0
 undefined_references: 0
 duplicate_definitions: 0

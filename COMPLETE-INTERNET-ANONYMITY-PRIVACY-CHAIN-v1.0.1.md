@@ -1,10 +1,23 @@
 # Complete Internet Anonymity & Privacy Chain
-## Institutional Educational Guide — v1.0.0
+## Institutional Educational Guide — v1.0.1
 
 A practical, source-anchored guide to understanding how online identity leaks happen across devices, networks, browsers, accounts, payments, metadata, behavior, and platforms.
 
+## Start here
+
+No single tool makes anyone anonymous, and this guide doesn't promise that. It shows how people actually get identified online, layer by layer, and how to cut the links that matter for your situation. It's long, so here's a short path:
+
+1. Read the [one-page memory model](#0-one-page-memory-model) to see the whole chain at once.
+2. Pick your tier in [threat-model tiers](#3-threat-model-tiers). Tier 1 (everyday privacy hardening) fits most people.
+3. Jump to your goal in [practical configurations by goal](#22-practical-configurations-by-goal).
+4. Then read the layers a VPN or a browser can't fix for you: [content and file metadata](#18-content-and-metadata-layer) and [messaging metadata](#19-communication-and-secure-messaging-layer).
+5. Skim the [common failure modes](#23-common-failure-modes), then work through the [checklists](#25-institutional-checklist).
+
+Everything else is reference: each layer section stands on its own, and the [glossary](#26-glossary) explains the terms.
+
 ## Table of contents
 
+- [Start here](#start-here)
 - [0. One-page memory model](#0-one-page-memory-model)
 - [1. Scope and ethics](#1-scope-and-ethics)
 - [2. Core definitions](#2-core-definitions)
@@ -113,7 +126,7 @@ A defensible privacy posture has three goals:
 2. **Reduce unwanted tracking** — make commercial, platform, and cross-site tracking harder.
 3. **Reduce identity linkage** — keep separate roles, accounts, projects, and contexts from collapsing into one profile.
 
-NIST’s Privacy Framework treats privacy as a risk-management problem rather than a magic switch: organizations and individuals identify what data processing can create problems, then choose controls and tradeoffs appropriate to that risk.[^nist-privacy-framework]
+NIST’s Privacy Framework treats privacy as a risk-management problem rather than a magic switch: organizations identify where their data processing can create problems for individuals, then choose controls and tradeoffs appropriate to that risk.[^nist-privacy-framework]
 
 A privacy posture should not promise perfect invisibility. The Tor Project itself says perfect anonymity is impossible, even when using Tor Browser.[^tor-best-practices] EFF’s threat-modeling guidance makes the same basic point from another angle: you decide what to protect, from whom, and what tradeoffs are worth it; you do not protect equally against every possible adversary.[^eff-security-plan]
 
@@ -1113,7 +1126,7 @@ malware cannot record activity
 files/bookmarks are automatically erased
 ```
 
-Firefox says Private Browsing erases browsing history and tracking cookies from websites visited after the last private window is closed,[^firefox-private] and Mozilla’s support guidance separately warns that Private Browsing does not make a user anonymous, hide activity from an ISP, mask IP address/location, or stop websites from identifying or tracking the user.[^firefox-private-myths] Microsoft says Edge InPrivate does not save history, cookies, site data, passwords, addresses, form data, images/files cache, or site permissions to the browser after the session.[^edge-inprivate] Apple says Safari Private Browsing on iPhone does not remember pages visited, search history, or AutoFill information, and adds protections against known trackers and advanced fingerprinting techniques.[^safari-private-iphone]
+Firefox says Private Browsing erases browsing history and tracking cookies from websites visited after the last private window is closed,[^firefox-private] and Mozilla’s support guidance separately warns that Private Browsing does not make a user anonymous, hide activity from an ISP, mask IP address/location, or stop websites from identifying or tracking the user.[^firefox-private-myths] Microsoft says an Edge InPrivate window doesn't save browsing history, cookies, site data, form entries, or temporary internet files on the device once you're done, while downloads and favorites are still kept.[^edge-inprivate] Apple says Safari Private Browsing on iPhone does not remember pages visited, search history, or AutoFill information, and adds protections against known trackers and advanced fingerprinting techniques.[^safari-private-iphone]
 
 ---
 
@@ -1147,7 +1160,7 @@ fingerprinting resistance is not as anonymity-focused as Tor Browser
 
 Google’s Chrome help explains users can delete cookies, allow/block third-party cookies, and set site-specific preferences.[^chrome-cookies] The Chrome privacy roadmap must be treated carefully: Google’s April 2025 post said Chrome would keep the existing user-choice approach to third-party cookies and continue enhancing Incognito protections,[^google-privacy-sandbox-next] but Google later retired multiple Privacy Sandbox technologies, including IP Protection, Attribution Reporting API, Private Aggregation, Protected Audience, Topics, and related proposals.[^google-privacy-sandbox-retire] For this guide, the safe reader-facing rule is: do not choose Chrome because you assume a future Privacy Sandbox feature will protect you. Choose Chrome for compatibility and manage privacy controls deliberately.
 
-Extension note: Chrome’s Manifest V2 phase-out means the original full uBlock Origin extension is not a normal current Chrome path. Google’s own timeline says Chrome 138 was the final version supporting Manifest V2 with enterprise policy and Chrome 139 removed support broadly,[^chrome-mv2-timeline] while the uBlock Origin project says uBO is a Manifest V2 extension and uBO Lite is a pared-down Manifest V3-compatible alternative that cannot silently replace it.[^ublock-chrome-mv3]
+Extension note: Chrome’s Manifest V2 phase-out means the original full uBlock Origin extension is not a normal current Chrome path. Google’s own timeline says Chrome 138 was the final version supporting Manifest V2 with enterprise policy, Chrome 139 removed support broadly, and on August 31, 2026 the Chrome Web Store removed all remaining Manifest V2 extensions,[^chrome-mv2-timeline] while the uBlock Origin project says uBO is a Manifest V2 extension and uBO Lite is a pared-down Manifest V3-compatible alternative that cannot silently replace it.[^ublock-chrome-mv3]
 
 Best fit:
 
@@ -1283,7 +1296,7 @@ limited extension model compared to desktop Chromium/Firefox
 browser engine constraints on iOS/iPadOS affect third-party browser diversity
 ```
 
-Apple says Safari limits third-party cookies and data by default on iPhone when Prevent Cross-Site Tracking is enabled.[^safari-iphone-privacy] Apple’s Safari page says Safari includes Intelligent Tracking Prevention to identify trackers and help prevent profiling/following across the web.[^apple-safari]
+Apple says Safari limits third-party cookies and data by default on iPhone when Prevent Cross-Site Tracking is enabled, and that Safari’s Privacy Report lists the trackers Intelligent Tracking Prevention has encountered and prevented on the current page.[^safari-iphone-privacy] Apple’s Safari privacy notice adds that Intelligent Tracking Prevention uses on-device machine learning to stop trackers while letting websites work normally.[^apple-safari]
 
 Best fit:
 
@@ -1786,7 +1799,7 @@ attachment filenames and media metadata
 linked desktop sessions
 ```
 
-Signal’s sealed-sender work is an example of a messenger trying to reduce metadata exposure beyond content encryption; Signal says it does not store a record of contacts, social graph, conversation list, location, profile name, group memberships, group titles, or avatars, and describes sealed sender as an incremental step toward hiding who is messaging whom.[^signal-sealed-sender]
+Signal’s sealed-sender work is an example of a messenger trying to reduce metadata exposure beyond content encryption; Signal said in its 2018 sealed-sender post that the service, by design, does not store a record of contacts, social graph, conversation list, location, profile name, group memberships, group titles, or avatars, and describes sealed sender as an incremental step toward hiding who is messaging whom.[^signal-sealed-sender]
 
 ### 19.3 Messenger comparison principles
 
@@ -1896,7 +1909,7 @@ malicious apps
 keyboard clipboard/logging concerns
 ```
 
-Advanced Android option: de-Googled or privacy-focused Android distributions can reduce Google-service dependence, but they add hardware-support, app-compatibility, installation, update, release-continuity, and trust-model questions. GrapheneOS describes itself as a private and secure AOSP-based mobile operating system with privacy and security improvements designed for real adversaries.[^grapheneos-features] CalyxOS describes itself as an Android operating system that puts privacy and security into the hands of everyday users.[^calyxos] CalyxOS is also a useful example of why custom-ROM status must be checked rather than treated as timeless: the project paused normal security updates in 2025 and advised users to uninstall during that period,[^calyxos-community-letter] later issued an unmaintained-version warning,[^calyxos-last-ota] and in May 2026 still described 7.2.1.0 as a community test build unsuitable for a primary daily device.[^calyxos-progress-update-4] The project then formally returned from hiatus on **2026-07-01** with CalyxOS **7.2.2.0** and full maintenance support,[^calyxos-back-2026] and on **2026-08-07** announced CalyxOS **7.2.4.20** as the August 2026 security update, with stable rollout scheduled for August 10.[^calyxos-august-2026] CalyxOS notes that some proprietary-component updates can still lag because of upstream AOSP/vendor release timing, so readers should verify the current device-specific release date, security patch state, project news, and whether the build is stable before relying on it.[^calyxos-august-2026]
+Advanced Android option: de-Googled or privacy-focused Android distributions can reduce Google-service dependence, but they add hardware-support, app-compatibility, installation, update, release-continuity, and trust-model questions. GrapheneOS describes itself as a private and secure AOSP-based mobile operating system with privacy and security improvements designed for real adversaries.[^grapheneos-features] CalyxOS describes itself as an Android operating system that puts privacy and security into the hands of everyday users.[^calyxos] CalyxOS is also a useful example of why custom-ROM status must be checked rather than treated as timeless: the project paused normal security updates in 2025 and advised users to uninstall during that period,[^calyxos-community-letter] later issued an unmaintained-version warning,[^calyxos-last-ota] and in May 2026 still described 7.2.1.0 as a community test build unsuitable for a primary daily device.[^calyxos-progress-update-4] The project then formally returned from hiatus on **2026-07-01** with CalyxOS **7.2.2.0** and full maintenance support,[^calyxos-back-2026] and on **2026-08-07** announced CalyxOS **7.2.4.20** as the August 2026 security update, with stable rollout scheduled for August 10.[^calyxos-august-2026] CalyxOS notes that some proprietary-component updates can still lag because of upstream AOSP/vendor release timing, so readers should verify the current device-specific release date, security patch state, project news, and whether the build is stable before relying on it.[^calyxos-august-2026] Since then the project has kept shipping security and feature updates, and the rollout of CalyxOS **8.0.0.0**, based on Android 17, began on **2026-10-01**.[^calyxos-android-17] Treat this history as a snapshot: the project's news page is the place to check its current status.[^calyxos-news]
 
 Practical warning:
 
@@ -2322,10 +2335,10 @@ This guide relies primarily on official, vendor, standards-body, and research so
 [^google-privacy-sandbox-next]: Google Privacy Sandbox, “Next steps for Privacy Sandbox and tracking protections in Chrome,” April 22, 2025. https://privacysandbox.google.com/blog/privacy-sandbox-next-steps
 [^edge-tracking]: Microsoft Support, “Learn about tracking prevention in Microsoft Edge.” https://support.microsoft.com/en-us/edge/learn-about-tracking-prevention-in-microsoft-edge
 [^edge-tracking-dev]: Microsoft Learn, “Tracking prevention in Microsoft Edge.” https://learn.microsoft.com/en-us/microsoft-edge/web-platform/tracking-prevention
-[^edge-inprivate]: Microsoft Edge Learning Center, “Private Browsing: What Is It and How to Use It.” https://www.microsoft.com/en-us/edge/learning-center/private-browsing
+[^edge-inprivate]: Microsoft Support, “Browse InPrivate in Microsoft Edge.” https://support.microsoft.com/en-us/edge/browse-inprivate-in-microsoft-edge
 [^safari-private-iphone]: Apple Support, “Turn Private Browsing on or off on your iPhone.” https://support.apple.com/en-us/105030
 [^safari-iphone-privacy]: Apple iPhone User Guide, “Browse the web privately in Safari on iPhone.” https://support.apple.com/guide/iphone/browse-the-web-privately-iphb01fc3c85/ios
-[^apple-safari]: Apple, “Safari Privacy.” https://www.apple.com/safari/privacy/
+[^apple-safari]: Apple, “Safari & Privacy” (Apple’s data and privacy notice for Safari). https://www.apple.com/legal/privacy/data/en/safari/
 [^apple-alt-engines]: Apple Developer Support, “Using alternative browser engines in the European Union.” https://developer.apple.com/support/alternative-browser-engines/
 [^brave]: Brave, “The browser that puts you first.” https://brave.com/
 [^ddg-browser]: DuckDuckGo, “Download DuckDuckGo for Windows, Mac, iOS and Android.” https://duckduckgo.com/app
@@ -2361,6 +2374,8 @@ This guide relies primarily on official, vendor, standards-body, and research so
 
 [^calyxos-back-2026]: CalyxOS, “CalyxOS is back – download release 7.2.2.0 with full maintenance support,” July 1, 2026. https://calyxos.org/news/2026/07/01/calyxos-official-release-is-back/
 [^calyxos-august-2026]: CalyxOS, “August 2026 Security update,” August 7, 2026. https://calyxos.org/news/2026/08/07/august-security-update/
+[^calyxos-android-17]: CalyxOS, “CalyxOS 8.0.0.0 - Android 17 rollout begins, with more devices to follow,” October 1, 2026. https://calyxos.org/news/2026/10/01/android-17-is-here/
+[^calyxos-news]: CalyxOS, “News.” https://calyxos.org/news/
 [^apple-private-relay]: Apple Support, “About iCloud Private Relay.” https://support.apple.com/en-us/102602
 [^apple-lockdown]: Apple Support, “About Lockdown Mode.” https://support.apple.com/en-us/105120
 [^ooni]: OONI, “OONI Explorer User Guide.” https://ooni.org/support/ooni-explorer/
