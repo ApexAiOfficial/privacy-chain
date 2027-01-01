@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.2 — 2027-01-01
+
+- Tor: the guide now says that an exit relay can read and change traffic that isn't HTTPS, and that bridges make Tor use harder to see, not impossible.
+- Tier 3 now says "no added extensions", in line with the Tor checklist.
+- Android: added that some traffic can leak outside a VPN even with "Block connections without VPN" turned on. Firefox for Android is listed with extension support, without the old version and channel caveat.
+- iPhone and iPad: the guide now says that Apple also allows other browser engines on iPhone in Japan, not only in the EU. "Apple ID" is now "Apple Account".
+- The censorship section cites EFF's current guide instead of its outdated 2017 page, and the sentence now says what that guide covers.
+- Section 14 shows its December 2026 review date. Section 21 is now called "Platform realities", because it also covers Windows and macOS.
+- The guide names its license and links this changelog.
+- The versioned copy is now `COMPLETE-INTERNET-ANONYMITY-PRIVACY-CHAIN-v1.0.2.md`. The v1.0.1 copy is in the tag `v1.0.1`.
+
 ## v1.0.1 — 2026-12-17
 
 - Added a short "Start here" path at the top of the guide, with a plain note that no single tool makes anyone anonymous.
