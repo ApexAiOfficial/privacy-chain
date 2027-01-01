@@ -1,5 +1,5 @@
 # Complete Internet Anonymity & Privacy Chain
-## Institutional Educational Guide — v1.0.1
+## Institutional Educational Guide — v1.0.2
 
 A practical, source-anchored guide to understanding how online identity leaks happen across devices, networks, browsers, accounts, payments, metadata, behavior, and platforms.
 
@@ -14,6 +14,10 @@ No single tool makes anyone anonymous, and this guide doesn't promise that. It s
 5. Skim the [common failure modes](#23-common-failure-modes), then work through the [checklists](#25-institutional-checklist).
 
 Everything else is reference: each layer section stands on its own, and the [glossary](#26-glossary) explains the terms.
+
+License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+
+Changes between versions: [changelog](CHANGELOG.md).
 
 ## Table of contents
 
@@ -39,7 +43,7 @@ Everything else is reference: each layer section stands on its own, and the [glo
 - [18. Content and metadata layer](#18-content-and-metadata-layer)
 - [19. Communication and secure messaging layer](#19-communication-and-secure-messaging-layer)
 - [20. Behavior layer](#20-behavior-layer)
-- [21. Mobile platform realities](#21-mobile-platform-realities)
+- [21. Platform realities](#21-platform-realities)
 - [22. Practical configurations by goal](#22-practical-configurations-by-goal)
 - [23. Common failure modes](#23-common-failure-modes)
 - [24. Browser data clearing guide](#24-browser-data-clearing-guide)
@@ -312,7 +316,7 @@ no identifying payments
 no file metadata leaks
 separate device or clean OS profile where justified
 consistent operational rules
-minimal plugins/extensions
+no added extensions
 careful time/location/behavior separation
 ```
 
@@ -567,7 +571,7 @@ Common models:
 
 | Model | Path | Meaning |
 |---|---|---|
-| Tor only | You → Tor → destination | Tor hides your IP from destination; ISP sees Tor use unless bridges are used |
+| Tor only | You → Tor → destination | Tor hides your IP from destination; ISP can see Tor use; bridges make this harder to see, not impossible[^tor-relay-types] |
 | VPN only | You → VPN → destination | website sees VPN IP; VPN sees your real IP and destination metadata |
 | VPN then Tor | You → VPN → Tor → destination | ISP sees VPN; VPN sees Tor connection; Tor still provides Tor path to destination |
 | Tor then VPN | You → Tor → VPN → destination | usually not recommended for normal users; VPN becomes destination-side identity and may defeat Tor benefits |
@@ -648,7 +652,7 @@ Tor is a free, open network designed to defend privacy and enable anonymous comm
 
 Tor Browser is the normal user-facing way to browse the web through Tor. It is available for Windows, macOS, Linux, and Android.[^tor-install] Tor Browser for Android is the official Tor mobile browser supported by the Tor Project.[^tor-android]
 
-On iOS/iPadOS, there is no full Tor Browser equivalent with the same protections as desktop/Android Tor Browser. Apple documents alternative browser-engine entitlements for EU users under specific conditions, but outside those special EU paths, iOS browser behavior is still heavily shaped by Apple’s platform rules.[^apple-alt-engines] Onion Browser and Orbot can be relevant on iOS, but they should not be treated as identical to Tor Browser on desktop or Android.[^guardian-onion-browser]
+On iOS/iPadOS, there is no full Tor Browser equivalent with the same protections as desktop/Android Tor Browser. Apple documents alternative browser-engine entitlements for users in the EU, and for iPhone users in Japan, under specific conditions, but outside those special paths, iOS browser behavior is still heavily shaped by Apple’s platform rules.[^apple-alt-engines][^apple-alt-engines-jp] Onion Browser and Orbot can be relevant on iOS, but they should not be treated as identical to Tor Browser on desktop or Android.[^guardian-onion-browser]
 
 ### 9.2 How Tor works conceptually
 
@@ -664,9 +668,11 @@ Each relay knows only part of the path:
 |---|---|---|
 | Entry/guard | your IP and next Tor relay | final destination content/domain in normal web case |
 | Middle | previous and next Tor relay | you and final destination |
-| Exit | destination and outgoing traffic metadata | your real IP |
+| Exit | destination, outgoing traffic metadata, and the full content of any non-HTTPS traffic | your real IP |
 
 This separation is the point. No single relay should know both who you are and where you are going.
+
+Tor encrypts your traffic inside the Tor network. Between the exit relay and a normal website, only HTTPS protects it.[^tor-best-practices] On a plain HTTP page, the exit relay can read what you send and receive, and can change it. In 2020 the Tor Project removed exit relays that kept visitors of some sites on the HTTP version so they could intercept their traffic.[^tor-bad-exits] Check for `https://` or a `.onion` address before you enter anything sensitive.
 
 ### 9.3 What Tor protects
 
@@ -877,7 +883,7 @@ legal pressure on providers
 | Psiphon/Lantern-style tools | censorship circumvention | practical in some regions | trust/model varies by tool |
 | OONI Probe | measurement, not circumvention itself | evidence | measurements can be sensitive in some regions |
 
-EFF’s censorship-circumvention guide describes web-based proxies as one method for accessing blocked sites, while Tor and VPN-style tools represent other approaches.[^eff-circumvention]
+EFF’s guide to network censorship covers changing your DNS provider, using a VPN, using Tor Browser, and using proxy servers for messaging apps.[^eff-circumvention]
 
 OONI Explorer is an open data resource for investigating internet censorship around the world, with measurements contributed from many networks and countries.[^ooni]
 
@@ -1132,7 +1138,7 @@ Firefox says Private Browsing erases browsing history and tracking cookies from 
 
 ## 14. How major browsers handle privacy-relevant state
 
-Important: browser behavior changes over time. This section was last reviewed in July 2026 and should be rechecked when browser policies, platform rules, or privacy features change.
+Important: browser behavior changes over time. This section was last reviewed in December 2026 and should be rechecked when browser policies, platform rules, or privacy features change.
 
 ### 14.1 Chrome
 
@@ -1879,7 +1885,7 @@ avoid contacting the same social graph
 
 ---
 
-## 21. Mobile platform realities
+## 21. Platform realities
 
 ### 21.1 Android
 
@@ -1887,7 +1893,7 @@ Android offers more browser/network flexibility than iOS in many cases:
 
 ```text
 Tor Browser for Android official availability
-Firefox with extension support depending on version/channel
+Firefox with extension support
 Brave/DuckDuckGo/Chrome/Edge options
 system Private DNS setting
 VPN always-on and block-without-VPN settings on many devices
@@ -1895,6 +1901,8 @@ work profiles on some devices
 ```
 
 On Android 9 and later, the system Private DNS setting can use DNS over TLS with a chosen provider; that can protect DNS queries from local-network observation, but it still shifts trust to the DNS provider and does not make apps anonymous.[^android-private-dns-cloudflare]
+
+Some traffic can still leak outside the VPN on Android, even with “Block connections without VPN” turned on. Mullvad names DNS lookups in some cases and Android’s own connectivity checks.[^mullvad-android]
 
 Android risks:
 
@@ -1958,7 +1966,7 @@ macOS risks:
 
 ```text
 iCloud sync
-Apple ID linkage
+Apple Account linkage
 Handoff/Continuity cross-device linkage
 Spotlight/metadata indexing
 browser/account sync
@@ -1984,8 +1992,8 @@ But iOS/iPadOS also has constraints:
 
 ```text
 no full official Tor Browser equivalent with desktop/Android feature parity
-browser engine restrictions outside special EU entitlement paths
-Apple ID/iCloud integration
+browser engine restrictions outside special EU and Japan entitlement paths
+Apple Account/iCloud integration
 limited file-system visibility
 limited extension/tooling control
 push notification and app ecosystem linkage
@@ -2307,7 +2315,7 @@ This guide relies primarily on official, vendor, standards-body, and research so
 
 [^eff-security-plan]: Electronic Frontier Foundation, “Your Security Plan,” Surveillance Self-Defense. https://ssd.eff.org/module/your-security-plan
 [^eff-threat-model]: Electronic Frontier Foundation, “Threat model,” Surveillance Self-Defense Glossary. https://ssd.eff.org/glossary/threat-model
-[^eff-circumvention]: Electronic Frontier Foundation, “How to: Circumvent Online Censorship.” https://ssd.eff.org/module/how-circumvent-online-censorship
+[^eff-circumvention]: Electronic Frontier Foundation, “How to: Understand and Circumvent Network Censorship.” https://ssd.eff.org/module/understanding-and-circumventing-network-censorship
 [^nist-800-63-4]: NIST, “SP 800-63-4 Digital Identity Guidelines.” https://pages.nist.gov/800-63-4/
 [^nist-privacy-framework]: NIST, “Privacy Framework.” https://www.nist.gov/privacy-framework
 [^tor-project]: Tor Project, “Anonymity Online.” https://www.torproject.org/
@@ -2317,6 +2325,8 @@ This guide relies primarily on official, vendor, standards-body, and research so
 [^tor-fingerprinting]: Tor Project Support, “Fingerprinting protections.” https://support.torproject.org/tor-browser/features/fingerprinting-protections/
 [^tor-security-levels]: Tor Project Support, “Security levels.” https://support.torproject.org/tor-browser/features/security-levels/
 [^tor-bridges]: Tor Project, “Tor bridges.” https://bridges.torproject.org/
+[^tor-relay-types]: Tor Project, “Types of relays on the Tor network.” https://community.torproject.org/relay/types-of-relays/
+[^tor-bad-exits]: Tor Project Blog, “Tor security advisory: exit relays running sslstrip in May and June 2020,” August 14, 2020. https://blog.torproject.org/bad-exit-relays-may-june-2020/
 [^tor-snowflake]: Tor Project Support, “What is Snowflake?” https://support.torproject.org/anti-censorship/what-is-snowflake/
 [^tor-vpn]: Tor Project Support, “Using Tor Browser with a VPN.” https://support.torproject.org/tor-browser/general/vpn-with-tor/
 [^tor-vpn-beta]: Tor Project Support, “About Tor VPN.” https://support.torproject.org/tor-vpn/getting-started/about-tor-vpn/
@@ -2340,6 +2350,7 @@ This guide relies primarily on official, vendor, standards-body, and research so
 [^safari-iphone-privacy]: Apple iPhone User Guide, “Browse the web privately in Safari on iPhone.” https://support.apple.com/guide/iphone/browse-the-web-privately-iphb01fc3c85/ios
 [^apple-safari]: Apple, “Safari & Privacy” (Apple’s data and privacy notice for Safari). https://www.apple.com/legal/privacy/data/en/safari/
 [^apple-alt-engines]: Apple Developer Support, “Using alternative browser engines in the European Union.” https://developer.apple.com/support/alternative-browser-engines/
+[^apple-alt-engines-jp]: Apple Developer Support, “Using alternative browser engines in Japan.” https://developer.apple.com/support/alternative-browser-engines-jp/
 [^brave]: Brave, “The browser that puts you first.” https://brave.com/
 [^ddg-browser]: DuckDuckGo, “Download DuckDuckGo for Windows, Mac, iOS and Android.” https://duckduckgo.com/app
 [^ddg-app-tracking]: DuckDuckGo Help, “What is DuckDuckGo App Tracking Protection?” https://duckduckgo.com/duckduckgo-help-pages/p-app-tracking-protection/what-is-app-tracking-protection
@@ -2366,6 +2377,7 @@ This guide relies primarily on official, vendor, standards-body, and research so
 [^whatsapp-e2ee-backup]: WhatsApp Help Center, “About end-to-end encrypted backup.” https://faq.whatsapp.com/490592613091019
 [^stylometry-das]: Lirui Zhang and Huishuai Zhang, “De-Anonymization at Scale via Tournament-Style Attribution,” arXiv:2601.12407, 2026. https://arxiv.org/abs/2601.12407
 [^android-private-dns-cloudflare]: Cloudflare Blog, “Enable Private DNS with 1.1.1.1 on Android 9 Pie.” https://blog.cloudflare.com/enable-private-dns-with-1-1-1-1-on-android-9-pie/
+[^mullvad-android]: Mullvad VPN Help, “Using Mullvad VPN on Android.” https://mullvad.net/en/help/using-mullvad-vpn-on-android
 [^grapheneos-features]: GrapheneOS, “Features overview.” https://grapheneos.org/features
 [^calyxos]: CalyxOS, project homepage. https://calyxos.org/
 [^calyxos-community-letter]: CalyxOS, “A letter to the CalyxOS community.” https://calyxos.org/news/2025/08/01/a-letter-to-our-community/
